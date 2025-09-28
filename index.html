@@ -3,29 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stock Sentiment Analyzer</title>
+    <title>StockSense Pro - AI-Powered Market Intelligence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Stock Sentiment Analyzer</h1>
-        <div class="input-section">
-            <textarea id="companyInput" placeholder="Enter company names (comma-separated, e.g., Apple, Microsoft)"></textarea>
-            <button id="analyzeBtn">Analyze</button>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>StockSense Pro</span>
+            </div>
+            <nav class="nav-buttons">
+                <a href="#" class="nav-btn active" data-section="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="#" class="nav-btn" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </a>
+                <a href="#" class="nav-btn" data-section="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
         </div>
-        
-        <div id="loadingSpinner" class="spinner" style="display:none;">
-            <div class="double-bounce1"></div>
-            <div class="double-bounce2"></div>
-            Loading...
-        </div>
+    </header>
 
-        <div id="results">
-            <!-- Results will be displayed here -->
+    <main class="main-container">
+        <!-- Dashboard Section (Default) -->
+        <section id="dashboard-section" class="content-section active">
+            <section class="hero-section">
+                <h1 class="hero-title">AI-Powered Stock Intelligence</h1>
+                <p class="hero-subtitle">
+                    Harness the power of real-time sentiment analysis and market data to make informed investment decisions
+                </p>
+            </section>
+
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="input-group">
+                        <label for="companyInput" class="input-label">Company Names</label>
+                        <input 
+                            type="text" 
+                            id="companyInput" 
+                            class="company-input"
+                            placeholder="Enter company names (e.g., Apple, Microsoft, Tesla)"
+                        >
+                    </div>
+                    <button id="analyzeBtn" class="analyze-btn">
+                        <i class="fas fa-search"></i>
+                        Analyze Markets
+                    </button>
+                </div>
+            </section>
+
+            <section id="overallStats" class="stats-grid" style="display: none;">
+                <div class="stat-card">
+                    <div class="stat-icon positive">
+                        <i class="fas fa-trending-up"></i>
+                    </div>
+                    <div class="stat-value" id="totalAnalyzed">0</div>
+                    <div class="stat-label">Companies Analyzed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon info">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="stat-value" id="totalArticles">0</div>
+                    <div class="stat-label">News Articles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" id="avgSentimentIcon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="stat-value" id="avgSentiment">0.00</div>
+                    <div class="stat-label">Average Sentiment</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon positive">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="stat-value" id="buySignals">0</div>
+                    <div class="stat-label">Buy Signals</div>
+                </div>
+            </section>
+
+            <div id="loadingSpinner" class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Analyzing market sentiment and gathering intelligence...</p>
+            </div>
+
+            <div id="results" class="results-container">
+                <div class="empty-state">
+                    <i class="fas fa-chart-area"></i>
+                    <h3>Ready to Analyze Markets</h3>
+                    <p>Enter company names above to begin your market intelligence analysis</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics-section" class="content-section">
+            <div class="section-header">
+                <h1 class="section-title">Analytics Dashboard</h1>
+                <p class="section-subtitle">Detailed insights and performance metrics</p>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3><i class="fas fa-chart-line"></i> Performance Overview</h3>
+                    <div class="performance-metrics">
+                        <div class="metric-row">
+                            <span>Total Sessions:</span>
+                            <span id="totalSessions">0</span>
+                        </div>
+                        <div class="metric-row">
+                            <span>Companies Tracked:</span>
+                            <span id="companiesTracked">0</span>
+                        </div>
+                        <div class="metric-row">
+                            <span>Average Response Time:</span>
+                            <span id="avgResponseTime">--ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div id="recentActivity" class="activity-list">
+                        <p class="no-activity">No recent analysis activity</p>
+                    </div>
+                </div>
+
+                <div class="analytics-card full-width">
+                    <h3><i class="fas fa-download"></i> Export Data</h3>
+                    <div class="export-controls">
+                        <button id="exportJSON" class="export-btn">
+                            <i class="fas fa-file-code"></i> Export as JSON
+                        </button>
+                        <button id="exportCSV" class="export-btn">
+                            <i class="fas fa-file-csv"></i> Export as CSV
+                        </button>
+                        <button id="exportPDF" class="export-btn">
+                            <i class="fas fa-file-pdf"></i> Export Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="content-section">
+            <div class="section-header">
+                <h1 class="section-title">Settings</h1>
+                <p class="section-subtitle">Customize your StockSense Pro experience</p>
+            </div>
+
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h3><i class="fas fa-palette"></i> Appearance</h3>
+                    <div class="setting-item">
+                        <label for="themeSelect">Theme</label>
+                        <select id="themeSelect" class="setting-select">
+                            <option value="dark">Dark (Default)</option>
+                            <option value="light">Light</option>
+                            <option value="auto">Auto</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="animationsToggle">Animations</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="animationsToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-bell"></i> Notifications</h3>
+                    <div class="setting-item">
+                        <label for="notificationsToggle">Enable Notifications</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notificationsToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label for="sentimentAlerts">Sentiment Alerts</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="sentimentAlerts">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-chart-bar"></i> Analysis Preferences</h3>
+                    <div class="setting-item">
+                        <label for="maxArticles">Max Articles per Company</label>
+                        <input type="range" id="maxArticles" min="5" max="20" value="10" class="setting-range">
+                        <span id="maxArticlesValue">10</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="cacheTimeout">Cache Timeout (minutes)</label>
+                        <input type="range" id="cacheTimeout" min="1" max="60" value="5" class="setting-range">
+                        <span id="cacheTimeoutValue">5</span>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-database"></i> Data Management</h3>
+                    <div class="setting-actions">
+                        <button id="clearCache" class="action-btn secondary">
+                            <i class="fas fa-trash"></i> Clear Cache
+                        </button>
+                        <button id="resetSettings" class="action-btn secondary">
+                            <i class="fas fa-undo"></i> Reset Settings
+                        </button>
+                        <button id="saveSettings" class="action-btn primary">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Export Chart</h2>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Select export format for the chart:</p>
+                <div class="export-options">
+                    <button class="export-option" data-format="png">
+                        <i class="fas fa-image"></i>
+                        PNG Image
+                    </button>
+                    <button class="export-option" data-format="jpg">
+                        <i class="fas fa-camera"></i>
+                        JPG Image
+                    </button>
+                    <button class="export-option" data-format="svg">
+                        <i class="fas fa-vector-square"></i>
+                        SVG Vector
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
-    <script src="script.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/wordcloud2.js@2.1.0/dist/wordcloud2.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

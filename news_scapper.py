@@ -190,6 +190,8 @@ def getNews(company, api_key, writeCloud=False, proxies=''):
     for query in queries:
         news = newsapi.get_top_headlines(q=(company+' '+query).strip(), category='business', language='en')
         # Get unique articles, limit to 10 articles
+    
+    
         for article in news['articles']:
             if article['title'] not in titles and company.lower() in article['title'].lower():
                 # Delete unused keys

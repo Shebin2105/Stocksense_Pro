@@ -1,15 +1,19 @@
 from flask import Flask, request, jsonify
-from flask_cors import CORS # Import CORS
-from flask_caching import Cache # Import Cache
+from flask_cors import CORS
+from flask_caching import Cache
 import os
-from news_scapper import run_analysis_for_company 
+from news_scapper import run_analysis_for_company
+from dotenv import load_dotenv  # Import dotenv
+
+# Load .env file
+load_dotenv()  # This will load variables from a .env file into os.environ
 
 app = Flask(__name__)
-CORS(app) # Enable CORS for all routes
+CORS(app)
 
 # Configure Cache
-app.config["CACHE_TYPE"] = "SimpleCache" # or "RedisCache", "FileSystemCache", etc.
-app.config["CACHE_DEFAULT_TIMEOUT"] = 300 # Cache timeout in seconds (e.g., 5 minutes)
+app.config["CACHE_TYPE"] = "SimpleCache"
+app.config["CACHE_DEFAULT_TIMEOUT"] = 300
 cache = Cache(app)
 
 @app.route('/analyze', methods=['GET'])
@@ -19,7 +23,8 @@ def analyze_stock():
     if not company_name:
         return jsonify({"error": "Company name is required"}), 400
 
-    api_key = os.environ.get('NEWS_API_KEY_1') # Assuming you set this environment variable
+    # Get the API key from environment variables
+    api_key = os.environ.get('NEWS_API_KEY_1')
     if not api_key:
         return jsonify({"error": "NEWS_API_KEY_1 environment variable not set."}), 500
 
